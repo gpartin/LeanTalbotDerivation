@@ -56,3 +56,5 @@ timestep, the slow-time interval, the resolved modes and their amplitudes.
 It includes the rounding down to an actual update tick. The bound
 concerns the transverse first variation of the action and the sampled
 continuum profile.
+
+> [Support independent mathematical research](https://emergentphysicslab.com/sponsor)
