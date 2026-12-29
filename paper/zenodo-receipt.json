@@ -1,0 +1,16 @@
+{
+  "id": 25766807,
+  "doi": "10.5281/zenodo.25766807",
+  "title": "Fractional Talbot Revivals from a Reciprocal Cubic Lattice Action: Exact Gauss-weight translations and committed-tick quadratic error in Lean 4",
+  "repo": "LeanTalbotDerivation",
+  "files": {
+    "TalbotRevival.pdf": "77ab38acb6ab835434a79f440f1e0141",
+    "TalbotRevival.tex": "3e12a565b18d5f58712e2b166d611ab9",
+    "TalbotRevival-illustration.png": "ff6dd0619ff76d4d4e517d745e4f26d4"
+  },
+  "url": "https://doi.org/10.5281/zenodo.25766807",
+  "state": "verified_public",
+  "conceptdoi": "10.5281/zenodo.25766806",
+  "license": "cc-by-nc-nd-4.0",
+  "version": "1.0"
+}
