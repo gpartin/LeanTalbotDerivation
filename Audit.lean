@@ -34,3 +34,19 @@ run_cmd do
 #print axioms C19Talbot.gauss_quarter_agrees
 #print axioms C19Talbot.quarter_weights
 #print axioms C19Talbot.quarter_two_mode_control
+#check C19Wigner.grid_character
+#check LeanDirac.c19_spatial_remainder_bound
+#check ZMod.isPrimitive_stdAddChar
+#check Fintype.prod_sum
+#print axioms C19Talbot.rawGauss_autocorrelation
+#print axioms C19Talbot.gaussWeight_odd_normSq
+#print axioms C19Talbot.gaussWeight_even_normSq
+#print axioms C19Talbot.even_nonzero_weight_count
+#print axioms C19Talbot.spatial_rational_revival
+#print axioms C19Talbot.spatial_quarter_eight
+#print axioms C19Talbot.spatialEnvelope_action_step
+#print axioms C19Talbot.spatialEnvelope_quadratic_grid_error
+#print axioms C19Talbot.native_spatial_rational_revival
+#print axioms C19Talbot.native_spatial_quarter_revival
+#print axioms C19Talbot.spatial_even_weight_count
+#print axioms C19Talbot.spatial_odd_weight_normSq

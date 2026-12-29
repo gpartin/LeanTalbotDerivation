@@ -36,3 +36,23 @@ and [RED_TEAM.md](RED_TEAM.md).
 
 For the classical fractional Talbot effect, see
 [Berry and Klein, *Integer, fractional and fractal Talbot effects*](https://research-information.bris.ac.uk/en/publications/integer-fractional-and-fractal-talbot-effects/).
+
+## Three-dimensional law and error rate
+
+For a reduced fraction with odd denominator q, every Gauss weight has
+squared magnitude 1/q. With q = 2k, the squared magnitude is 2/q at labels
+whose parity equals k's, and zero elsewhere. Exactly k labels survive.
+The autocorrelation proof includes negative numerators and composite
+denominators.
+
+For arbitrary three-dimensional finite bands, each translated profile has
+the product of the three single-axis weights. The quarter revival has
+eight nonzero coefficients. Some input profiles can give coincident
+translated waves by symmetry.
+
+The native comparison now gives a bound proportional to (2π/L)^2 on
+sufficiently fine grids. Its coefficient depends only on the fixed
+timestep, the slow-time interval, the resolved modes and their amplitudes.
+It includes the rounding down to an actual update tick. The bound
+concerns the transverse first variation of the action and the sampled
+continuum profile.

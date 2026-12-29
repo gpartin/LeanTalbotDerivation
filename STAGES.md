@@ -34,3 +34,14 @@ The local discovery report examined 41 checkouts. The public proof snapshot
 was unavailable during discovery, and the public repository-name check
 returned no Talbot owner. Discovery also identified occupied-background
 counterexamples whose hypotheses differ from this free transverse sector.
+
+## Strengthening scope and reuse decision
+
+Baseline Talbot `13df2c97943ed614514273b3843d0419ac47c068` already
+establishes the one-axis rational law. The missing implications are the
+support of its coefficients, the product translation law on general 3D
+input, and a quantitative rate at committed ticks. Use the existing
+provider pins above. Occupied-background and interacting-wave results
+use different hypotheses and do not transfer to this first-variation
+proof. Local proof discovery covered 45 checkouts. The public discovery
+index was unavailable.
