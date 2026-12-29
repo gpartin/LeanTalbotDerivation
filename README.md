@@ -58,3 +58,9 @@ concerns the transverse first variation of the action and the sampled
 continuum profile.
 
 > [Support independent mathematical research](https://emergentphysicslab.com/sponsor)
+
+## Research preprint
+
+- [Published preprint v1.0](https://doi.org/10.5281/zenodo.25766807) and [concept DOI](https://doi.org/10.5281/zenodo.25766806).
+- [Manuscript archive](paper/README.md).
+- [LeanPool submission #1764](https://github.com/LeanPool/lean-pool/pull/1764) and [exact submitted source](https://github.com/gpartin/lean-pool/tree/025a61d118e0441c0cfdd580a7f3c1cdee7a4a9a). The submission was open and unmerged at preprint publication; it does not represent peer review or experimental confirmation.

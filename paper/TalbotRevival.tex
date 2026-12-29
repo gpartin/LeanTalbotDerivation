@@ -1,0 +1,140 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,graphicx,hyperref}
+\definecolor{labblue}{HTML}{214761}
+\definecolor{labteal}{HTML}{2D6F73}
+\hypersetup{colorlinks=true,linkcolor=labblue,citecolor=labteal,urlcolor=labteal}
+\setlength{\emergencystretch}{4em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\draft}{\begin{center}\color{labteal}\fbox{\textbf{PREPRINT --- Submitted Lean proof; not peer reviewed}}\end{center}}
+
+\hypersetup{pdftitle={Fractional Talbot Revivals from a Reciprocal Cubic Lattice Action},pdfauthor={Greg D. Partin}}
+\title{\textbf{Fractional Talbot Revivals from a Reciprocal Cubic Lattice Action}\\[4pt]\large Exact Gauss-weight translations and committed-tick quadratic error in Lean 4}
+\author{Greg D. Partin\\Emergent Physics Lab, Los Angeles, California, USA\\
+\href{https://orcid.org/0009-0004-0327-6528}{ORCID 0009-0004-0327-6528}}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\draft
+\begin{abstract}
+For a fixed finite Fourier band in the positive-frequency free transverse first variation of a centered reciprocal cubic-lattice update, removal of the zero-mode carrier produces a quadratic-dispersion long-wave comparison. The rational-time profile is a finite weighted sum of translations. Reduced odd denominators have equal nonzero squared Gauss weights; reduced even denominators follow an exact parity support rule with precisely half their residues nonzero. At a quarter revival, general three-dimensional finite-band input has an eight-term weighted translation formula. The sampled native amplitude approaches this rational-time profile at actual committed ticks with a bound proportional to squared grid spacing. The result is a restricted first-variation comparison, not a full nonlinear or experimental Talbot prediction. The corresponding LeanPool submission is under review.
+\end{abstract}
+\noindent\textbf{Keywords:} Lean 4; Talbot revival; Fourier analysis; quadratic Gauss sums; long-wave limit; tick rounding.
+\section{Native model and scope}
+We use the unchanged reciprocal two-field cubic lattice action, with $\Psi_i,\chi_i\in\C^3$, six face neighbors of weight 2 and twelve edge neighbors of weight 1. For the set $D$ of these 18 nonzero offsets, write
+\begin{align*}
+(\mathcal L f)_i&=\sum_{v\in D}w_v(f_i-f_{i+v}),&
+\rho_{\Psi,i}&=\norm{\Psi_i}^2,\quad \rho_{\chi,i}=\norm{\chi_i}^2,\\
+W_i&=\chi_i\times\Psi_i,&G_i&=(\mathcal L W)_i,\quad H_i=(\mathcal L\chi)_i .
+\end{align*}
+In native units, with vacuum magnitude 19 and equal kinetic weights, the accelerations are
+\begin{align*}
+ A_{\Psi,i}&=-(\rho_{\Psi,i}+\rho_{\chi,i})\Psi_i
+ -\frac{2}{19^2}G_i\times\overline{\chi_i},\\
+ A_{\chi,i}&=-\left[\rho_{\Psi,i}+\frac{3(\rho_{\chi,i}-361)^5}{19^8}\right]\chi_i
+ -\frac{2}{19^2}\overline{\Psi_i}\times G_i-2H_i.
+\end{align*}
+The centered native update is $q_{n+2}=2q_{n+1}-q_n+h^2 A(q_{n+1})$ for either field. Each result below works in its own explicitly prepared sector of this update, not in arbitrary solutions of the nonlinear action. The formalization is a calculation inside a proposed model; no empirical validation of the model follows.
+On the uniform vacuum with vanishing matter field, the free transverse first variation has two matter components and zero regulator first variation for the chosen preparation. Its scalar native recurrence is
+\[
+u_{n+2}=(2-h^2(361+2\mathcal L))u_{n+1}-u_n.
+\]
+For the Fourier wavevector $p$, the squared rate is $K(p)=361+\lambda(p)$, where
+\[
+K(p)=409-8\left(\sum_d\cos p_d+\sum_{d<e}\cos p_d\cos p_e\right),
+\quad 0\le\lambda(p)\le64.
+\]
+For a strictly stable step $h>0$, $425h^2<4$, the positive-time-exponent root is $R_h(p)=\exp(\ii\theta_h(K(p)))$, with $\theta_h(K)=\arccos(1-h^2K/2)$. These phase and frequency signs follow the native formalization; they are not measurement conventions.
+
+\section{Rational revival and the Gauss weights}
+Let $m_i\in\Z^3$, $a_i\in\C$ for a finite index set, and write the limiting initial profile
+\[
+ u_0(x)=\sum_i a_i e^{\ii m_i\cdot x},\qquad x\in(\R/2\pi\Z)^3 .
+\]
+The positive-frequency convention gives $e^{\ii\alpha|m_i|^2}$ as the comparison evolution multiplier at quadratic phase coefficient $\alpha$. At $\alpha=2\pi p/q$ with $q>0$, the one-dimensional chirp is periodic modulo $q$. Its discrete Fourier coefficient is
+\[
+ g_{p,q}(r)=\frac1q\sum_{s\bmod q}
+ e^{2\pi\ii(ps^2-sr)/q}.
+\]
+Fourier inversion in each coordinate then gives
+\[
+ u_{p/q}(x)=
+ \sum_{r\in(\Z/q\Z)^3}
+ \left(\prod_{d=1}^3g_{p,q}(r_d)\right)
+ u_0\!\left(x+\frac{2\pi r}{q}\right).
+\]
+This is the familiar fractional Talbot translation mechanism \cite{comparison}; no new optical effect is claimed. The formalized content includes exact support and native convergence.
+
+For coprime $p,q$, the proof in \code{GaussSupport.lean} shows:
+\begin{align*}
+ q\text{ odd}:&\quad |g_{p,q}(r)|^2=1/q,\\
+ q=2k:&\quad |g_{p,2k}(r)|^2=
+ \begin{cases}2/(2k),&r\bmod 2=k\bmod 2,\\0,&\text{otherwise}.\end{cases}
+\end{align*}
+The even case consequently has $k$ nonzero residues. This is a statement about translation coefficients; different translated inputs may overlap, cancel or coincide. There is no universal assertion about the number of distinct visible peaks.
+
+\section{Quarter-time example}
+At quarter time, the one-axis multiplier $e^{\ii\pi m^2/2}$ is 1 for even $m$ and $\ii$ for odd $m$. Thus
+\[
+ u_{1/4}(x)=\tfrac{1+\ii}{2}u_0(x)+
+ \tfrac{1-\ii}{2}u_0(x+\pi)
+\]
+in one dimension. On three axes define $w(0)=(1+\ii)/2$, $w(1)=(1-\ii)/2$. The exact quadratic comparison is
+\[
+ u_{1/4}(x)=
+ \sum_{r\in\{0,1\}^3}
+ \prod_{d=1}^3w(r_d)\;u_0(x+\pi r).
+\]
+All eight coefficients have squared modulus $1/8$. This formula remains valid for genuinely coupled three-dimensional finite bands, not merely products of separate axis waves. The result is about complex amplitudes rather than mutually exclusive probabilities.
+
+\section{Actual observation ticks and rate bound}
+Write $\delta_L=2\pi/L$ for refinement on the periodic spatial grid. The centered frequency is $\omega_h(K)=\theta_h(K)/h$. Its rest derivative is
+\[
+ c_h=\frac{h}{2\sqrt{1-(1-361h^2/2)^2}}>0 .
+\]
+The fourth-order remainder of the weighted stencil shows that the carrier-removed scaled frequency tends to $12c_h|m|^2$. Set $\beta_h=12c_h$ and revival time $\tau_{\mathrm{rev}}=2\pi/\beta_h$. Carrier removal in the readout multiplies by the conjugate of the rest root to the $n$th power; the native evolution itself is unchanged. The spectrum and positive-frequency pair preparation are fixed as $L$ increases.
+
+Let $T=(p/q)\tau_{\mathrm{rev}}\ge0$. \code{atTick} chooses a committed observation tick on refinement, and its slow-time discrepancy is controlled at order $h\delta_L^2$. The per-mode bound in \code{SpatialRate.lean} is summed with amplitude magnitudes. In the code the packet cap is
+\[
+ C(h,T,m,a)=\sum_i|a_i|
+ \big(T\,\mathrm{scaledRateCap}(h,m_i)+h\,|\mathrm{limitRate}(h,m_i)|\big).
+\]
+The second summand accounts for clock rounding. For sufficiently large $L$, uniformly in sampled integer positions and either prepared transverse component,
+\[
+ \left\|U_L(n_T,j,x)-u_{p/q}(\delta_Lx)\right\|
+ \le C(h,T,m,a)\,\delta_L^2 .
+\]
+Here $U_L$ is the native carrier-removed \code{spatialEnvelope}; the theorem formalizes the exact translated sum on the right. The same bound is specialized to the eight quarter-time translations. The source reuses the Wigner stable-branch derivative and spatial remainder estimates, rather than postulating the continuum evolution.
+
+\section{Meaning and limitations}
+The theorem recovers a known fractionally revived wave profile from this prepared free transverse native update with a controlled spatial refinement error, including actual observation times. Exact copies refer to the limiting comparison. The proof does not assert exact finite-grid revival at arbitrary time, nonlinear evolution, detector probabilities, new optical phenomena, or applicability to empirical light or matter without additional physical calibration.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{TalbotRevival-illustration.png}
+\caption{Original mathematical illustration. No experimental data are shown. See the scope notes on the figure.}
+\end{figure}
+\section{Formal source and reproducibility}
+The result is described against \href{https://github.com/LeanPool/lean-pool/pull/1764}{LeanPool submission \#1764}; was open and unmerged at preprint publication. The exact submitted revision is \url{https://github.com/gpartin/lean-pool/tree/025a61d118e0441c0cfdd580a7f3c1cdee7a4a9a}. See \href{https://github.com/gpartin/lean-pool/blob/025a61d118e0441c0cfdd580a7f3c1cdee7a4a9a/LeanPool/C19Talbot/Submission.lean}{\texttt{Submission.lean}} for the public formal statements, and the following immutable source files for the derivation:
+\begin{itemize}
+\item \href{https://github.com/gpartin/lean-pool/blob/025a61d118e0441c0cfdd580a7f3c1cdee7a4a9a/LeanPool/C19Talbot/Rational.lean}{\texttt{Rational.lean}}
+\item \href{https://github.com/gpartin/lean-pool/blob/025a61d118e0441c0cfdd580a7f3c1cdee7a4a9a/LeanPool/C19Talbot/GaussSupport.lean}{\texttt{GaussSupport.lean}}
+\item \href{https://github.com/gpartin/lean-pool/blob/025a61d118e0441c0cfdd580a7f3c1cdee7a4a9a/LeanPool/C19Talbot/Quarter.lean}{\texttt{Quarter.lean}}
+\item \href{https://github.com/gpartin/lean-pool/blob/025a61d118e0441c0cfdd580a7f3c1cdee7a4a9a/LeanPool/C19Talbot/SpatialRate.lean}{\texttt{SpatialRate.lean}}
+\end{itemize}
+Owner repository: \href{https://github.com/gpartin/LeanTalbotDerivation/tree/1a747f09e381de0f6479f3cd3bbd06c3958e70e8}{public owner source}. The owner revision is explicitly recorded in the submitted formalization metadata. The linked Submission.lean file records the submitted public theorem statements for traceability, not an independently verified package. No independent build or experimental validation is claimed by this manuscript.
+ 
+\section*{Declarations}
+AI assistance: ChatGPT and Codex assisted with drafting and formalization. The manuscript and formal source are intended for technical scrutiny; no claim of empirical validation is made. This preprint is not peer reviewed. The LeanPool submission remains under review at publication; subsequent changes may alter the formal source. The text and illustrations are licensed CC BY-NC-ND 4.0.
+\begin{thebibliography}{9}
+\bibitem{comparison} M. V. Berry and S. Klein, Integer, fractional and fractal Talbot effects, Journal of Modern Optics (1996), \href{https://doi.org/10.1080/09500349608232876}{doi:10.1080/09500349608232876}.
+\bibitem{native} Greg D. Partin, \href{https://github.com/gpartin/lean-pool/blob/025a61d118e0441c0cfdd580a7f3c1cdee7a4a9a/LeanPool/C19Talbot/Submission.lean}{formal submission, exact revision}, 2026. Review pending at publication.
+\end{thebibliography}
+\end{document}
