@@ -1,0 +1,15 @@
+name = "LeanTalbotDerivation"
+defaultTargets = ["LeanTalbotDerivation"]
+
+[[lean_lib]]
+name = "LeanTalbotDerivation"
+
+[[require]]
+name = "C19Core"
+git = "https://github.com/gpartin/C19Core.git"
+rev = "c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7"
+
+[[require]]
+name = "LeanWignerDerivation"
+git = "https://github.com/gpartin/LeanWignerDerivation.git"
+rev = "85913c3715a2ef8f3e4dcc72bae81f32d5b13ca2"
