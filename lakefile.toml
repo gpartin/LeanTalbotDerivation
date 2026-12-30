@@ -7,9 +7,9 @@ name = "LeanTalbotDerivation"
 [[require]]
 name = "C19Core"
 git = "https://github.com/gpartin/C19Core.git"
-rev = "6e13055f085dd4d867eaabdab9ec70e44fb68b7c"
+rev = "0604380407f4bf6806e378802ae226bcc0826383"
 
 [[require]]
 name = "LeanWignerDerivation"
 git = "https://github.com/gpartin/LeanWignerDerivation.git"
-rev = "ac7d6348591caa3ecb02643a8ba0ca36c5dd9148"
+rev = "8b7a3d430568d0073766a49561ece23838e65dcd"
