@@ -1,3 +1,12 @@
+/-
+Original owner code: Copyright (c) 2026 Greg Partin, MIT (see LICENSE).
+Includes proof-maintenance contributions by Vasily Ilin backported from
+LeanPool PR #1764, commits 025a61d118e0441c0cfdd580a7f3c1cdee7a4a9a
+and 357d28a3ba0fb770d3539d2f9dc408c927583681. The accepted upstream
+files carry Apache-2.0 notices; those backported contributions retain
+that notice (see LICENSES/Apache-2.0.txt and LEANPOOL_ACCEPTANCE.md).
+-/
+
 module
 
 public import LeanTalbotDerivation.Spatial

@@ -5,8 +5,9 @@
 - [Published version DOI](https://doi.org/10.5281/zenodo.25766807)
 - [Stable concept DOI](https://doi.org/10.5281/zenodo.25766806)
 - [PDF](TalbotRevival.pdf), [LaTeX source](TalbotRevival.tex), and [original illustration](TalbotRevival-illustration.png)
-- [LeanPool submission #1764](https://github.com/LeanPool/lean-pool/pull/1764) (open and unmerged at publication; not peer reviewed)
+- [LeanPool submission #1764](https://github.com/LeanPool/lean-pool/pull/1764) (open and unmerged at publication; merged December 31, 2026 at 22:02:39 UTC; not peer reviewed)
 - [Exact submitted source](https://github.com/gpartin/lean-pool/tree/025a61d118e0441c0cfdd580a7f3c1cdee7a4a9a)
+- [Accepted source and owner parity provenance](../LEANPOOL_ACCEPTANCE.md)
 - [Owner source reference](https://github.com/gpartin/LeanTalbotDerivation/tree/1a747f09e381de0f6479f3cd3bbd06c3958e70e8)
 
 Finite-band free transverse packets yield rational phase translation formulas, exact Gauss-weight support, and committed-tick second-order spatial refinement. This is not exact arbitrary finite-grid revival or empirical confirmation. No experimental validation is asserted.
