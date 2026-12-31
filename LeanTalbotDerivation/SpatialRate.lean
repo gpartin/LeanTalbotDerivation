@@ -152,21 +152,24 @@ theorem scaledRate_quadratic_error {h : ℝ} (hs : StableBand h) (p : LatticeMom
       |scaledRate h ε p - limitRate h p| ≤ scaledRateCap h p * ε^2 := by
   let Q (ε : ℝ) := c19TransportSymbol (fun i => ε*p i)
   obtain ⟨δ, hδ, hb⟩ := native_frequency_remainder hs
-  have hR : 0 < ‖p‖+1 := by positivity
-  have hC : 0 < transportCap p := by
-    have hp : 0 ≤ momentumSq p := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
-    unfold transportCap spatialCap
-    positivity
-  have hsmall : ∀ᶠ ε : ℝ in 𝓝[≠] 0,
-      |ε| < min (1/(2*(‖p‖+1))) (min 1 (Real.sqrt (δ / transportCap p))) := by
+  have hcontinuous : Continuous Q := by
+    unfold Q
+    simp only [c19_symbol_cos]
+    fun_prop
+  have hsmallQ : ∀ᶠ ε in 𝓝[≠] 0, Q ε < δ := by
+    apply nhdsWithin_le_nhds
+    apply hcontinuous.continuousAt.eventually_lt continuousAt_const
+    simpa only [Q, zero_mul, c19_transport_symbol_zero] using hδ
+  have hsmall : ∀ᶠ ε : ℝ in 𝓝[≠] 0, |ε| < min 1 (1 / (2 * (‖p‖ + 1))) := by
     apply nhdsWithin_le_nhds
     exact continuous_abs.continuousAt.eventually_lt continuousAt_const
-      (by rw [abs_zero]; exact lt_min (by positivity) (lt_min zero_lt_one (Real.sqrt_pos.2 (div_pos hδ hC))))
-  filter_upwards [hsmall, show ∀ᶠ ε : ℝ in 𝓝[≠] 0, ε ≠ 0 from self_mem_nhdsWithin]
-    with ε hε hn
-  have hε1 := (lt_min_iff.mp (lt_min_iff.mp hε).2).1
-  have hεR := (lt_div_iff₀ (by positivity : 0 < 2*(‖p‖+1))).mp (lt_min_iff.mp hε).1
-  have hεd := (lt_min_iff.mp (lt_min_iff.mp hε).2).2
+      (by
+        rw [abs_zero]
+        exact lt_min zero_lt_one (by positivity))
+  filter_upwards [hsmall, hsmallQ, show ∀ᶠ ε : ℝ in 𝓝[≠] 0, ε ≠ 0 from self_mem_nhdsWithin]
+    with ε hε hLt hn
+  obtain ⟨hε1, hεcut⟩ := lt_min_iff.mp hε
+  have hεR := (lt_div_iff₀ (by positivity : 0 < 2 * (‖p‖ + 1))).mp hεcut
   have hRbound : 2 * (|ε| * (‖p‖+1)) ≤ 1 := by
     calc
       _ = |ε| * (2 * (‖p‖+1)) := by ring
@@ -183,15 +186,6 @@ theorem scaledRate_quadratic_error {h : ℝ} (hs : StableBand h) (p : LatticeMom
     change Q ε - _ ≤ _ at ha
     unfold transportCap
     nlinarith only [ha, mul_le_mul_of_nonneg_left hpow hsp]
-  have hLt : Q ε < δ := by
-    have hsq := Real.sq_sqrt (div_nonneg hδ.le hC.le)
-    have hx := mul_pos (sub_pos.2 hεd)
-      (add_pos_of_nonneg_of_pos (abs_nonneg ε) (Real.sqrt_pos.2 (div_pos hδ hC)))
-    rw [show (Real.sqrt (δ/transportCap p) - |ε|) *
-        (|ε| + Real.sqrt (δ/transportCap p)) =
-        Real.sqrt (δ/transportCap p)^2 - |ε|^2 by ring, hsq, sq_abs] at hx
-    have hd := (lt_div_iff₀ hC).mp (sub_pos.mp hx)
-    exact hBound.trans_lt (by linarith only [hd, mul_comm (transportCap p) (ε^2)])
   have hf := hb (Q ε) hQ hLt
   have hsqBound : Q ε^2 ≤ transportCap p^2 * ε^4 := by
     calc
