@@ -30,10 +30,7 @@ def spatialQuadratic (m : ι → IntegerMode) (a : ι → ℂ) (angle : ℝ)
 
 theorem unitPhase_sum {α : Type*} (s : Finset α) (f : α → ℝ) :
     unitPhase (∑ i ∈ s, f i) = ∏ i ∈ s, unitPhase (f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [unitPhase]
-  | insert x s h ih => rw [Finset.sum_insert h, Finset.prod_insert h, unitPhase_add, ih]
+  simp only [unitPhase, Complex.ofReal_sum, Finset.mul_sum, Complex.exp_sum]
 
 theorem spatialAngle_add (m : IntegerMode) (x y : LatticeMomentum) :
     spatialAngle m (x + y) = spatialAngle m x + spatialAngle m y := by
@@ -88,24 +85,15 @@ theorem spatial_even_weight_ne_zero_iff {p : ℤ} {k : ℕ} [NeZero (2*k)]
 
 /-- A full three-dimensional reduced even revival has exactly k cubed
 nonzero translation coefficients when the denominator is 2k. -/
-theorem spatial_even_weight_count {p : ℤ} {k : ℕ} [NeZero (2*k)]
-    (hp : IsCoprime p ((2*k : ℕ) : ℤ)) :
-    Nat.card {r : Fin 3 → ZMod (2*k) // (∏ d, gaussWeight p (2*k) (r d)) ≠ 0} = k^3 := by
-  let E : (Fin 3 → Fin k) ≃
-      {r : Fin 3 → ZMod (2*k) // (∏ d, gaussWeight p (2*k) (r d)) ≠ 0} :=
-    { toFun := fun n =>
-        ⟨fun d => (evenSurvivors k (n d)).1,
-          (spatial_even_weight_ne_zero_iff hp _).2 fun d => (evenSurvivors k (n d)).2⟩
-      invFun := fun r d => (evenSurvivors k).symm
-        ⟨r.1 d, (spatial_even_weight_ne_zero_iff hp _).1 r.2 d⟩
-      left_inv := by intro n; funext d; exact (evenSurvivors k).symm_apply_apply (n d)
-      right_inv := by
-        intro r
-        apply Subtype.ext
-        funext d
-        exact congrArg Subtype.val ((evenSurvivors k).apply_symm_apply
-          ⟨r.1 d, (spatial_even_weight_ne_zero_iff hp _).1 r.2 d⟩) }
-  rw [← Nat.card_congr E]
+theorem spatial_even_weight_count {p : ℤ} {k : ℕ} [NeZero (2 * k)]
+    (hp : IsCoprime p ((2 * k : ℕ) : ℤ)) :
+    Nat.card {r : Fin 3 → ZMod (2 * k) // (∏ d, gaussWeight p (2 * k) (r d)) ≠ 0} = k^3 := by
+  let survivors :
+      {r : Fin 3 → ZMod (2 * k) // (∏ d, gaussWeight p (2 * k) (r d)) ≠ 0} ≃
+        (Fin 3 → Fin k) :=
+    (Equiv.subtypeEquivRight (spatial_even_weight_ne_zero_iff hp)).trans
+      (Equiv.subtypePiEquivPi.trans (Equiv.piCongrRight fun _ => (evenSurvivors k).symm))
+  rw [Nat.card_congr survivors]
   simp
 
 /-- At a reduced odd denominator the squared magnitude of each of the

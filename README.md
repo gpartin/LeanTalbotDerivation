@@ -18,7 +18,7 @@ given by normalized quadratic Gauss sums.
 | Independent comparison at denominator four | `C19Talbot.gauss_quarter_agrees` |
 | Two-mode phase sign control | `C19Talbot.quarter_two_mode_control` |
 
-The native comparison uses a fixed finite band along one cube axis at a fixed
+The first native comparison uses a fixed finite band along one cube axis at a fixed
 stable timestep. Its underlying packet is the free transverse first variation
 of the unchanged V3.7 two-field action. The zero-mode carrier is removed in
 the observed amplitude. The exact translated profiles describe the
@@ -31,7 +31,7 @@ denominators and unreduced fractions. Coefficients can vanish. The analytic
 formula covers signed numerators, while the native-tick limit uses forward
 time. No simulations enter the proof.
 
-Run `python -X utf8 verify.py` with Lean 4.36.0. See [STAGES.md](STAGES.md)
+Run `python -X utf8 verify.py` with Lean 4.37.0. See [STAGES.md](STAGES.md)
 and [RED_TEAM.md](RED_TEAM.md).
 
 For the classical fractional Talbot effect, see
@@ -63,4 +63,8 @@ continuum profile.
 
 - [Published preprint v1.0](https://doi.org/10.5281/zenodo.25766807) and [concept DOI](https://doi.org/10.5281/zenodo.25766806).
 - [Manuscript archive](paper/README.md).
-- [LeanPool submission #1764](https://github.com/LeanPool/lean-pool/pull/1764) and [exact submitted source](https://github.com/gpartin/lean-pool/tree/025a61d118e0441c0cfdd580a7f3c1cdee7a4a9a). The submission was open and unmerged at preprint publication; it does not represent peer review or experimental confirmation.
+- [LeanPool submission #1764](https://github.com/LeanPool/lean-pool/pull/1764) and [exact submitted source](https://github.com/gpartin/lean-pool/tree/025a61d118e0441c0cfdd580a7f3c1cdee7a4a9a). The submission was open at preprint publication and was [merged into LeanPool on December 31, 2026](https://github.com/LeanPool/lean-pool/commit/6bf030bbbef6507eb03412a339e0b151ee54d020). The accepted [project card](https://github.com/LeanPool/lean-pool/blob/6bf030bbbef6507eb03412a339e0b151ee54d020/LeanPool/projects/fractional-talbot-revivals.yaml) clarifies that the carrier-removed amplitude of a fixed finite scalar Fourier band on the positive-frequency transverse branch approaches the rational profiles at committed ticks, with quadratic grid error on sufficiently fine grids and bounded forward slow-time intervals. This is mathematical formalization, not peer review or experimental confirmation.
+
+## LeanPool acceptance parity
+
+The owner proof retains its pinned C19Core and Wigner dependencies and its public proof names. The compatibility update backports the accepted named subtype projections, finite-product counting and phase-continuity proof simplifications, and uses the existing owner Wigner phase-addition lemma. The owner keeps its independently checked finite Fourier/Gauss proof rather than importing LeanPool, WaveTurbulence or TauCeti. Shared readout/dispersion refactors in LeanPool have no effect on the mathematical conclusions and are not prerequisites for the standalone owner proof. The published preprint and DOI are unchanged.

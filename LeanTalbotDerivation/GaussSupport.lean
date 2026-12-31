@@ -42,12 +42,6 @@ theorem gaussWeight_eq_raw (p : ℤ) (q : ℕ) [NeZero q] (r : ZMod q) :
   congr 1
   ring
 
-private def differencePair (α : Type*) [AddGroup α] : α × α ≃ α × α where
-  toFun x := (x.1 + x.2, x.2)
-  invFun x := (x.1 - x.2, x.2)
-  left_inv x := by simp
-  right_inv x := by simp
-
 /-- The only terms that survive the squared Gauss sum come from the kernel
 of multiplication by twice the numerator. This includes nonreduced fractions. -/
 theorem rawGauss_autocorrelation (p : ℤ) (q : ℕ) [NeZero q] (r : ZMod q) :
@@ -58,14 +52,14 @@ theorem rawGauss_autocorrelation (p : ℤ) (q : ℕ) [NeZero q] (r : ZMod q) :
   let f (s : ZMod q) := (p : ZMod q)*s^2 - r*s
   let F (x : ZMod q × ZMod q) :=
     ZMod.stdAddChar (f x.1) * ZMod.stdAddChar (-f x.2)
-  have hreindex : (∑ x, F x) = ∑ x, F (differencePair (ZMod q) x) := by
-    exact ((differencePair (ZMod q)).sum_comp F).symm
+  let differencePair : ZMod q × ZMod q ≃ ZMod q × ZMod q :=
+    Equiv.prodCongrLeft Equiv.addRight
   calc
     _ = ∑ x, F x := by
       rw [rawGauss, map_sum, Finset.sum_mul, Fintype.sum_prod_type]
       simp_rw [Finset.mul_sum, addChar_conj]
       rfl
-    _ = ∑ x, F (differencePair (ZMod q) x) := hreindex
+    _ = ∑ x, F (differencePair x) := (differencePair.sum_comp F).symm
     _ = _ := by
       rw [Fintype.sum_prod_type]
       apply Finset.sum_congr rfl
@@ -221,7 +215,7 @@ def evenSurvivors (k : ℕ) [NeZero (2*k)] :
   toFun j := ⟨(2*j.val+k%2 : ℕ), by
     rw [ZMod.val_natCast_of_lt (by have := j.isLt; omega)]
     omega⟩
-  invFun r := ⟨r.1.val/2, by have := ZMod.val_lt r.1; omega⟩
+  invFun r := ⟨r.val.val/2, by have := ZMod.val_lt r.val; omega⟩
   left_inv j := by
     apply Fin.ext
     change (↑(2*j.val+k%2 : ℕ) : ZMod (2*k)).val / 2 = j.val
@@ -230,9 +224,9 @@ def evenSurvivors (k : ℕ) [NeZero (2*k)] :
   right_inv r := by
     apply Subtype.ext
     apply ZMod.val_injective (2*k)
-    have hb := r.2
-    have hl := ZMod.val_lt r.1
-    change (↑(2*(r.1.val/2)+k%2 : ℕ) : ZMod (2*k)).val = r.1.val
+    have hb := r.property
+    have hl := ZMod.val_lt r.val
+    change (↑(2*(r.val.val/2)+k%2 : ℕ) : ZMod (2*k)).val = r.val.val
     rw [ZMod.val_natCast_of_lt (by omega)]
     omega
 
