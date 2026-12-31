@@ -67,4 +67,6 @@ continuum profile.
 
 ## LeanPool acceptance parity
 
+See [accepted-source provenance, maintainer credit and license notices](LEANPOOL_ACCEPTANCE.md).
+
 The owner proof retains its pinned C19Core and Wigner dependencies and its public proof names. The compatibility update backports the accepted named subtype projections, finite-product counting and phase-continuity proof simplifications, and uses the existing owner Wigner phase-addition lemma. The owner keeps its independently checked finite Fourier/Gauss proof rather than importing LeanPool, WaveTurbulence or TauCeti. Shared readout/dispersion refactors in LeanPool have no effect on the mathematical conclusions and are not prerequisites for the standalone owner proof. The published preprint and DOI are unchanged.
