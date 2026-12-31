@@ -11,8 +11,8 @@
       "type": "git",
       "url": "https://github.com/gpartin/LeanWignerDerivation.git",
       "subDir": null,
-      "rev": "8b7a3d430568d0073766a49561ece23838e65dcd",
-      "inputRev": "8b7a3d430568d0073766a49561ece23838e65dcd"
+      "rev": "7767063a984b5df7571ce3db84440424f0773471",
+      "inputRev": "7767063a984b5df7571ce3db84440424f0773471"
     },
     {
       "name": "LeanEhrenfestDerivation",
@@ -22,8 +22,8 @@
       "inherited": true,
       "type": "git",
       "url": "https://github.com/gpartin/LeanEhrenfestDerivation.git",
-      "rev": "f4791b6d95a40c059cd9c5bb04fa407411b8b44f",
-      "inputRev": "f4791b6d95a40c059cd9c5bb04fa407411b8b44f",
+      "rev": "2eb46302bfcd9a310312a8da2253eae2bb25d1e1",
+      "inputRev": "2eb46302bfcd9a310312a8da2253eae2bb25d1e1",
       "subDir": null
     },
     {
