@@ -13,3 +13,8 @@ rev = "0604380407f4bf6806e378802ae226bcc0826383"
 name = "LeanWignerDerivation"
 git = "https://github.com/gpartin/LeanWignerDerivation.git"
 rev = "7767063a984b5df7571ce3db84440424f0773471"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "8da081f38942c3b2b4930ac863f772106d6ef9d8"
