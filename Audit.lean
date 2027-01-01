@@ -50,3 +50,7 @@ run_cmd do
 #print axioms C19Talbot.native_spatial_quarter_revival
 #print axioms C19Talbot.spatial_even_weight_count
 #print axioms C19Talbot.spatial_odd_weight_normSq
+
+#print axioms C19Talbot.native_tau_odd_gauss_revival
+#print axioms C19Talbot.tau_odd_native_weight_phase
+#print axioms C19Talbot.native_tau_odd_spatial_revival
