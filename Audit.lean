@@ -53,3 +53,4 @@ run_cmd do
 
 #print axioms C19Talbot.native_tau_odd_gauss_revival
 #print axioms C19Talbot.tau_odd_native_weight_phase
+#print axioms C19Talbot.native_tau_odd_spatial_revival
