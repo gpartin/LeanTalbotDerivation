@@ -55,7 +55,7 @@ theorem tau_odd_nondegenerate {p : ℤ} {q : ℕ} [NeZero q]
 using the actual character on every residue, not an equality of norms. -/
 theorem tau_odd_raw_zero (p : ℤ) (q : ℕ) [NeZero q] (hq : Odd q) :
     (oddCyclic q hq (2*p)).gaussSum = rawGauss p q 0 := by
-  letI : Fintype (oddCyclic q hq (2*p)) := inferInstanceAs (Fintype (ZMod q))
+  let : Fintype (oddCyclic q hq (2*p)) := inferInstanceAs (Fintype (ZMod q))
   rw [gaussSum_eq_sum, rawGauss]
   change (∑ s : ZMod q, TauCeti.expCircle ((oddCyclic q hq (2*p)).quadratic s)) = _
   apply Finset.sum_congr rfl
@@ -73,7 +73,8 @@ theorem tau_completed_square_center {p : ℤ} {q : ℕ} [NeZero q]
   have hu := h2.mul hpu
   obtain ⟨u, huval⟩ := hu
   refine ⟨(↑u⁻¹ : ZMod q) * r, ?_, fun c hc => ?_⟩
-  · rw [← huval, ← mul_assoc]
+  · change (2 : ZMod q) * (p : ZMod q) * ((↑u⁻¹ : ZMod q) * r) = r
+    rw [← huval, ← mul_assoc]
     simp
   · have hb : (2 : ZMod q) * (p : ZMod q) * ((↑u⁻¹ : ZMod q) * r) = r := by
       rw [← huval, ← mul_assoc]
@@ -89,7 +90,7 @@ theorem tau_shifted_raw_gauss (p : ℤ) (q : ℕ) [NeZero q] (hq : Odd q)
   let f (s : ZMod q) := ZMod.stdAddChar ((p : ZMod q)*s^2-r*s)
   change (∑ s : ZMod q, f s) = _
   calc
-    _ = ∑ s : ZMod q, f (s+b) := ((Equiv.addRight b).sum_comp f).symm
+    _ = ∑ s : ZMod q, f (s+b) := (Fintype.sum_equiv (Equiv.addRight b) (fun s => f (s+b)) f (fun _ => rfl)).symm
     _ = ∑ s : ZMod q, ZMod.stdAddChar ((p : ZMod q)*s^2) *
         ZMod.stdAddChar (-(p : ZMod q)*b^2) := by
       apply Finset.sum_congr rfl
@@ -123,6 +124,13 @@ theorem tau_odd_gauss_magnitude {p : ℤ} {q : ℕ} [NeZero q]
   have h := (tau_odd_nondegenerate hp hq).norm_gaussSum
   rw [natCard_oddCyclic] at h
   exact ⟨h, h.symm ▸ Real.sqrt_pos.2 (by exact_mod_cast hq.pos)⟩
+
+/-- A nontrivial reduced third revival supplies a strictly positive imported
+Gauss-sum witness, rather than relying on the singleton denominator. -/
+theorem tau_third_gauss_positive :
+    0 < ‖(oddCyclic 3 (by decide) 2).gaussSum‖ := by
+  haveI : NeZero (3 : ℕ) := ⟨by decide⟩
+  exact (tau_odd_gauss_magnitude (p := 1) (q := 3) (by simp) (by decide)).2
 
 /-- Native committed-tick revival with externally evaluated complex weights,
 not merely a continuum packet equality or magnitude comparison. The same finite
