@@ -129,8 +129,9 @@ theorem tau_odd_gauss_magnitude {p : ℤ} {q : ℕ} [NeZero q]
 Gauss-sum witness, rather than relying on the singleton denominator. -/
 theorem tau_third_gauss_positive :
     0 < ‖(oddCyclic 3 (by decide) 2).gaussSum‖ := by
-  haveI : NeZero (3 : ℕ) := ⟨by decide⟩
-  exact (tau_odd_gauss_magnitude (p := 1) (q := 3) (by simp) (by decide)).2
+  have : NeZero (3 : ℕ) := ⟨by decide⟩
+  have hc : IsCoprime (1 : ℤ) 3 := ⟨1, 0, by norm_num⟩
+  exact (tau_odd_gauss_magnitude (p := 1) (q := 3) hc (by decide)).2
 
 /-- Native committed-tick revival with externally evaluated complex weights,
 not merely a continuum packet equality or magnitude comparison. The same finite
