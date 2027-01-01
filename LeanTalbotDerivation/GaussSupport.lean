@@ -12,8 +12,8 @@ module
 
 public import LeanTalbotDerivation.Rational
 public import Mathlib.Data.ZMod.Units
-import TauCeti.LinearAlgebra.FiniteBilinearModule.GaussSum
-import TauCeti.LinearAlgebra.FiniteBilinearModule.OddCyclic.Basic
+public import TauCeti.LinearAlgebra.FiniteBilinearModule.GaussSum
+public import TauCeti.LinearAlgebra.FiniteBilinearModule.OddCyclic.Basic
 
 /-! # Autocorrelation of the finite quadratic phase -/
 
